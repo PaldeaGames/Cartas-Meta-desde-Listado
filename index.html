@@ -536,15 +536,16 @@ function rarPK(r){return String(r||'').replace(/\//g,'-').replace(/\s+/g,'');}
    La planilla usa nombres largos; los archivos reales usan codigos cortos.
    Ejemplo real: set "MEG" -> "me1", rareza "Normal" -> "NRML" (archivo me1-54_NRML.jpg).
    Agregar aqui cualquier set o rareza nueva que no calce. */
-var SET_IMG_MAP={'MEG':'me1','ME1':'me1','ME2':'me2','ME2PT5':'me2pt5','ME2.5':'me2pt5',
-  'SV5':'sv5','SV6':'sv6','SV6PT5':'sv6pt5','SV6.5':'sv6pt5','SV7':'sv7','SV8':'sv8',
-  'SV8PT5':'sv8pt5','SV8.5':'sv8pt5','SV9':'sv9','SV10':'sv10','SV10PT5':'sv10pt5','SV10.5':'sv10pt5',
-  'SVP':'svp','BW4':'bw4',
-  'SFA':'sv6pt5','PRE':'sv8pt5','SCR':'sv7','SSP':'sv8','TWM':'sv6','TEF':'sv5',
-  'JTG':'sv9','DRI':'sv10','BLK':'rsv10pt5','WHT':'zsv10pt5',
-  'PFL':'me2','ASC':'me2pt5','ME2':'me2','ME2PT5':'me2pt5','ME2.5':'me2pt5'};
-var SET_IMG_ALT={'BLK':['zsv10pt5'],'WHT':['rsv10pt5'],'SV10PT5':['rsv10pt5','zsv10pt5'],'SV10.5':['rsv10pt5','zsv10pt5']};
-var RAREZA_IMG_MAP={
+/* ===== planilla -> archivo de imagen =====
+   CONVENIO OFICIAL DEL REPO (2026-12): la columna ID trae el id canonico
+   de pokemontcg.io y el archivo se nombra:
+     1 sola rareza con datos : {id}.jpg
+     varias rarezas con datos: {id}_{rareza-kebab}.jpg
+   rareza-kebab = minusculas, sin tildes, espacios y "/" -> "-".
+   Ejemplos: me1-54.jpg | me1-54_normal.jpg | me2-128_special-illustration-rare.jpg
+   La cadena de candidatos tambien prueba variantes (sin espacios,
+   codigos viejos NRML/REV-H, .png) por si quedo algun archivo suelto. */
+var RAREZA_IMG_MAP={  /* respaldo: convenio viejo de sufijos */
   'NORMAL':'NRML','NRML':'NRML',
   'HOLO':'HOLO','HOLOGRÁFICA':'HOLO','HOLOGRAFICA':'HOLO',
   'REVERSE HOLO':'REV-H','REVERSEHOLO':'REV-H','REV-H':'REV-H','REVERSE':'REV-H',
@@ -552,26 +553,35 @@ var RAREZA_IMG_MAP={
   'EX':'EX','UR':'UR','SIR':'SIR','DR':'DR','DOUBLE RARE':'DR',
   'ACE SPEC':'ACE','ACE':'ACE'
 };
-function setImgPK(s){
-  var k=String(s||'').trim().toUpperCase();
-  return SET_IMG_MAP[k]||String(s||'').trim().toLowerCase().replace(/\s+/g,'');
+function rarImgPK(r){ /* convenio oficial: kebab minuscula, sin tildes */
+  return String(r||'').trim().toLowerCase()
+    .normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/\//g,'-').replace(/\s+/g,'-').replace(/-+/g,'-');
 }
-function rarImgPK(r){
+function rarImgSinsepPK(r){ /* variante: sin espacios, mayusculas conservadas */
+  return String(r||'').replace(/\//g,'-').replace(/\s+/g,'');
+}
+function rarImgLegacyPK(r){ /* convenio viejo: codigos cortos */
   var k=String(r||'').trim().toUpperCase();
-  return RAREZA_IMG_MAP[k]||rarPK(r);
+  return RAREZA_IMG_MAP[k]||String(r||'').replace(/\//g,'-').replace(/\s+/g,'');
 }
-
-// Replica exacta de nombreArchivoImgTCG_ del Apps Script
+function nombreArchivoImgVar(codInt,multi,fnRar,rareza){
+  var raw=String(codInt||'').trim();
+  if(!raw) return 'unknown.jpg';
+  var b=raw.replace(/[^a-zA-Z0-9\-]/g,'_');
+  if(multi) b+='_'+fnRar(rareza);
+  return b+'.jpg';
+}
+/* Nombre de archivo oficial (replica del Apps Script, formato nuevo) */
 function nombreArchivoImg(codInt,multi,rareza){
+  return nombreArchivoImgVar(codInt,multi,rarImgPK,rareza);
+}
+/* Convenio viejo (solo fallback de transicion) */
+function nombreArchivoImgLegacy(codInt,multi,rareza){
   var raw=String(codInt||'').trim();
   var parts=raw.split('-');
-  if(parts.length>1){
-    parts[0]=setImgPK(parts[0]);
-    raw=parts.join('-');
-  }
-  var b=(raw||'unknown').replace(/[^a-zA-Z0-9\-]/g,'_');
-  if(multi) b+='_'+rarImgPK(rareza);
-  return b+'.jpg';
+  if(parts.length>1){ parts[0]=parts[0].toLowerCase(); raw=parts.join('-'); }
+  return nombreArchivoImgVar(raw,multi,rarImgLegacyPK,rareza);
 }
 
 function esBrillo(rareza){
@@ -589,29 +599,23 @@ function esBrillo(rareza){
 function imgCandidatos(r,rarezasHermanas){
   var codInt=r[5], rareza=r[4];
   var c=[];
+  /* 1) convenio oficial: kebab minuscula */
   c.push(IMG_BASE+nombreArchivoImg(codInt,true,rareza));
+  /* 2) variante sin espacios (archivos subidos con la regla anterior) */
+  c.push(IMG_BASE+nombreArchivoImgVar(codInt,true,rarImgSinsepPK,rareza));
+  /* 3) convenio viejo (codigos NRML/REV-H/...) */
+  c.push(IMG_BASE+nombreArchivoImgLegacy(codInt,true,rareza));
+  /* 4) sin sufijo (carta de rareza unica) */
   c.push(IMG_BASE+nombreArchivoImg(codInt,false,''));
-  c.push(IMG_BASE+nombreArchivoImg(codInt,true,'NRML'));
+  /* 5) hermanas: otras rarezas de la misma carta, convenio oficial */
   (rarezasHermanas||[]).forEach(function(rn){
     c.push(IMG_BASE+nombreArchivoImg(codInt,true,rn));
   });
-  var _pa=String(codInt||'').split('-');
-  (SET_IMG_ALT[String(_pa[0]).toUpperCase()]||[]).forEach(function(ap){
-    var ci=ap+'-'+_pa.slice(1).join('-');
-    c.push(IMG_BASE+nombreArchivoImg(ci,true,rareza));
-    c.push(IMG_BASE+nombreArchivoImg(ci,true,'NRML'));
-  });
-  /* Plan B: si la rareza de la planilla no calza con el sufijo real del
-     archivo (ej. dice "Ace Spec" pero el archivo es _SIR), se prueban
-     todos los sufijos conocidos para ese mismo numero. */
-  var TODOS_SUF=['SIR','DR','UR','EX','ACE','HOLO','REV-H','PKBL','NRML'];
-  TODOS_SUF.forEach(function(suf){
-    c.push(IMG_BASE+nombreArchivoImg(codInt,true,suf));
-  });
+  /* 6) variantes .png por si acaso */
   var out=[];
   c.forEach(function(u){
     if(out.indexOf(u)<0)out.push(u);
-    var p=u.replace(/\.jpg$/,'.png'); /* el repo mezcla .jpg y .png */
+    var p=u.replace(/\.jpg$/,'.png');
     if(p!==u&&out.indexOf(p)<0)out.push(p);
   });
   return out;
