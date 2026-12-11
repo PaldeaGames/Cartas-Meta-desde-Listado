@@ -4618,7 +4618,7 @@ function renderAll(){
       var ocultas=filteredSinDisp().length;
       if(ocultas>0){
         sugerencia='<div style="margin-top:12px;font-size:.74rem;color:var(--txm)">Tienes '+ocultas+' carta(s) de esta selecci\u00f3n sin stock (o sin precio) ahora mismo:</div>'
-          +'<button class="vb" style="margin-top:8px;padding:9px 16px" onclick="verTambienSinStock()">\U0001f440 Ver tambi\u00e9n las agotadas ('+ocultas+')</button>';
+          +'<button class="vb" style="margin-top:8px;padding:9px 16px" onclick="verTambienSinStock()">👀 Ver tambi\u00e9n las agotadas ('+ocultas+')</button>';
       }
     }
     cont.innerHTML='<div class="nores">Sin resultados'+sugerencia+'</div>';
@@ -5026,9 +5026,9 @@ function abrirPanelSubasta(){
     ov.id='subasta-panel';
     ov.innerHTML='<div class="sp-overlay" onclick="cerrarPanelSubasta()"></div>'
       +'<div class="sp-box"><button class="sp-x" onclick="cerrarPanelSubasta()" title="Cerrar">&#10005;</button>'
-      +'<div class="sp-badge">\U0001f52a SUBASTA EN VIVO</div>'
+      +'<div class="sp-badge">🔪 SUBASTA EN VIVO</div>'
       +'<div id="sp-body"></div>'
-      +'<a class="sp-cta" id="sp-cta" href="#" target="_blank" rel="noopener">\U0001f52a Ir a la subasta \u2192</a>'
+      +'<a class="sp-cta" id="sp-cta" href="#" target="_blank" rel="noopener">🔪 Ir a la subasta \u2192</a>'
       +'<div class="sp-note">Se abre en una pesta\u00f1a nueva para participar con tu cuenta.</div></div>';
     document.body.appendChild(ov);
   }
@@ -5136,7 +5136,7 @@ function renderNavOfertas(){
   a.href='#';
   a.className=OF?'on':'';
   a.style.cursor='pointer';
-  a.textContent='\U0001f525 Ofertas';
+  a.textContent='🔥 Ofertas';
   a.addEventListener('click',function(e){
     e.preventDefault();
     OF=!OF;
@@ -5396,7 +5396,7 @@ function renderVistaCarrito(){
       +'</div>';
   });
   h+=htmlSacadas();
-  if(descTotal>0) h+='<div class="fila-desc"><span>\U0001f525 Descuento por ofertas</span><span>\u2212 '+clp(descTotal)+'</span></div>';
+  if(descTotal>0) h+='<div class="fila-desc"><span>🔥 Descuento por ofertas</span><span>\u2212 '+clp(descTotal)+'</span></div>';
   h+='<div class="cart-total" style="margin:8px 2px 4px"><span class="cart-total-label">Total</span><span class="cart-total-val" id="cart-total">'+clp(total)+'</span></div>';
   h+='<div class="cart-note" style="text-align:left;margin-top:4px">Completa tus datos aca mismo \u{1F447} y te contactamos por Instagram para coordinar el pago.</div>';
   renderVistaFormulario();
@@ -5513,7 +5513,7 @@ function abrirVistaSubastas(){
     vm.parentElement.insertBefore(sv,vm.nextSibling);
   }
   var h='<button class="pdp2-back" onclick="cerrarVistaSubastas()">\u2190 Volver a las cartas</button>'
-    +'<div class="sv-title">\U0001f52a Subastas en vivo</div>'
+    +'<div class="sv-title">🔪 Subastas en vivo</div>'
     +'<div class="sv-grid'+(items.length>1?' dos':'')+'">';
   items.forEach(function(it,i){
     var lk=it.link||SUBASTAS_URL;
@@ -5524,7 +5524,7 @@ function abrirVistaSubastas(){
       +'<div class="sv-tit">'+escHtml(it.titulo||'Subasta en vivo')+'</div>'
       +(it.sub?'<div class="sv-sub">'+escHtml(it.sub)+'</div>':'')
       +(it.precio?'<div class="sv-precio">'+escHtml(it.precio)+'</div>':'')
-      +'<a class="sp-cta" href="'+escHtml(lk)+'" target="_blank" rel="noopener">\U0001f52a Ir a la subasta \u2192</a>'
+      +'<a class="sp-cta" href="'+escHtml(lk)+'" target="_blank" rel="noopener">🔪 Ir a la subasta \u2192</a>'
       +'</div>';
   });
   h+='</div><div class="sp-note" style="text-align:center;margin-top:14px">Para pujar se abre una pesta\u00f1a nueva con tu cuenta.</div>';
