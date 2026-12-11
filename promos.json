@@ -7,6 +7,14 @@
       "sub": "Participa!",
       "link": "https://www.paldeagames.cl",
       "activa": true
+    },
+    {
+      "img": "https://github.com/PaldeaGames/Pedidos-Packs/blob/main/pack%2055%20cartas.png?raw=true",
+      "titulo": "Pack 55 Cartas Pokemon",
+      "badge": "OFERTA",
+      "sub": "SOLO POR HOY",
+      "link": "https://paldeagames.github.io/Pedidos-Packs/",
+      "activa": true
     }
   ],
   "subastaNueva": true,
