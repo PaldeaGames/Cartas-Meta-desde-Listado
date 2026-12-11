@@ -1,10 +1,21 @@
-[
-  {
-    "img": "https://github.com/PaldeaGames/Cartas-Meta-desde-Listado/blob/main/Promos/aviso-1.jpg?raw=true",
-    "titulo": "¡Nueva subasta en vivo! 🔥",
-    "badge": "NUEVO",
-    "sub": "Participa!",
-    "link": "www.paldeagames.cl",
-    "activa": true
+{
+  "avisos": [
+    {
+      "img": "https://github.com/PaldeaGames/Cartas-Meta-desde-Listado/blob/main/Promos/aviso-1.jpg?raw=true",
+      "titulo": "¡Nueva subasta en vivo! 🔥",
+      "badge": "NUEVO",
+      "sub": "Participa!",
+      "link": "https://www.paldeagames.cl",
+      "activa": true
+    }
+  ],
+  "subastaNueva": true,
+  "subasta": {
+    "activa": false,
+    "img": "",
+    "titulo": "",
+    "sub": "",
+    "precio": "",
+    "link": ""
   }
-]
+}
