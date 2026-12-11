@@ -2,17 +2,17 @@
   "avisos": [
     {
       "img": "https://github.com/PaldeaGames/Cartas-Meta-desde-Listado/blob/main/Promos/aviso-1.jpg?raw=true",
-      "titulo": "¡Nueva subasta en vivo! 🔥",
-      "badge": "NUEVO",
-      "sub": "Participa!",
+      "titulo": "Nueva subasta en vivo! 🔥",
+      "badge": "SUBASTA EN VIVO",
+      "sub": "TERMINA HOY",
       "link": "https://www.paldeagames.cl",
       "activa": true
     },
     {
       "img": "https://github.com/PaldeaGames/Pedidos-Packs/blob/main/pack%2055%20cartas.png?raw=true",
-      "titulo": "Pack 55 Cartas Pokemon",
-      "badge": "OFERTA",
-      "sub": "SOLO POR HOY",
+      "titulo": "Oferta Packs 55 Cartas Pokemon",
+      "badge": "OFERTA IMPERDIBLE",
+      "sub": "TERMINA HOY",
       "link": "https://paldeagames.github.io/Pedidos-Packs/",
       "activa": true
     }
@@ -20,10 +20,25 @@
   "subastaNueva": true,
   "subasta": {
     "activa": true,
-    "img": "https://github.com/PaldeaGames/Subastas/blob/main/1.jpg?raw=true",
-    "titulo": "Charizard ksjfhjks",
-    "sub": "Termina hoy 15.30 horas",
-    "precio": "Base $10.000",
-    "link": "https://www.paldeagames.cl"
+    "items": [
+      {
+        "img": "https://github.com/PaldeaGames/Subastas/blob/main/1.jpg?raw=true",
+        "titulo": "Chandelure",
+        "sub": "Termina Hoy 22.00",
+        "precio": "25000",
+        "link": "https://www.paldeagames.cl"
+      },
+      {
+        "img": "https://github.com/PaldeaGames/Subastas/blob/main/15.jpg?raw=true",
+        "titulo": "Probopass",
+        "sub": "Termina hoy 16.00",
+        "precio": "10000",
+        "link": "https://www.paldeagames.cl"
+      }
+    ]
+  },
+  "ofertas": {
+    "activa": true,
+    "reglas": []
   }
 }
