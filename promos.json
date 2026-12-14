@@ -39,6 +39,36 @@
   },
   "ofertas": {
     "activa": true,
-    "reglas": []
-  }
+    "reglas": [
+      {
+        "rar": "Normal",
+        "dto": 10
+      }
+    ]
+  },
+  "menu": [
+    {
+      "t": "Packs",
+      "subs": [
+        {
+          "t": "Pokemon",
+          "subs": [
+            {
+              "t": "Pack 55 Cartas https://paldeagames.github.io/Pedidos-Packs/",
+              "h": ""
+            }
+          ]
+        },
+        {
+          "t": "One Piece",
+          "subs": [
+            {
+              "t": "Pack 55 Cartas https://paldeagames.github.io/Pedidos-Packs/",
+              "h": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
