@@ -38,7 +38,7 @@
       "desde": "2026-12-23",
       "hasta": "2026-12-23",
       "activo": true,
-      "usos_max": 2,
+      "usos_max": 1,
       "min_compra": 0
     }
   },
