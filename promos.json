@@ -6,7 +6,7 @@
       "badge": "SUBASTA EN VIVO",
       "sub": "TERMINA HOY",
       "link": "https://www.paldeagames.cl",
-      "activa": true
+      "activa": false
     },
     {
       "img": "https://github.com/PaldeaGames/Pedidos-Packs/blob/main/pack%2055%20cartas.png?raw=true",
@@ -24,12 +24,7 @@
   },
   "ofertas": {
     "activa": true,
-    "reglas": [
-      {
-        "rar": "Holográfica",
-        "dto": 10
-      }
-    ]
+    "reglas": []
   },
   "menu": [],
   "codigos": {
@@ -37,7 +32,7 @@
       "dto": 10,
       "desde": "2026-12-23",
       "hasta": "2026-12-23",
-      "activo": true,
+      "activo": false,
       "usos_max": 1,
       "min_compra": 0
     }
